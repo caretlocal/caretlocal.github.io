@@ -65,6 +65,11 @@ header { display: flex; align-items: center; justify-content: space-between; gap
 header nav { display: flex; gap: 1.4rem; }
 header nav a { white-space: nowrap; color: var(--muted); text-decoration: none; padding-block: .4rem; }
 header nav a:hover { color: var(--text); text-decoration: underline; }
+header nav { align-items: center; }
+header nav .star { display: inline-flex; align-items: center; gap: .45rem; padding: .35rem .8rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--text); font-weight: 600; }
+header nav .star:hover { border-color: var(--accent); text-decoration: none; }
+.star svg { color: var(--accent); }
+#stars:not([hidden]) { padding-left: .55rem; border-left: 1px solid var(--line); font-variant-numeric: tabular-nums; }
 
 .hero { padding-block: clamp(2rem, 6vw, 4.5rem) 0; }
 h1::after { content: ""; display: inline-block; width: .07em; height: .85em; margin-left: .12em; vertical-align: -.08em; background: var(--accent); animation: blink 1.1s steps(1) infinite; }
@@ -107,6 +112,7 @@ footer p + p { margin-top: .4rem; }
 @media (max-width: 46rem) {
   .split, .says li { grid-template-columns: minmax(0, 1fr); }
   header nav { gap: 1rem; }
+  .star .wide { display: none; }
 }
 @media (max-width: 26rem) {
   header nav a[href="#how"] { display: none; }
@@ -124,7 +130,10 @@ footer p + p { margin-top: .4rem; }
     <nav aria-label="Main">
       <a href="#how">How it works</a>
       <a href="#faq">FAQ</a>
-      <a href="https://github.com/anupampatil44/caret">GitHub</a>
+      <a class="star" href="https://github.com/anupampatil44/caret" aria-label="Star Caret on GitHub">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>
+        <span>Star<span class="wide"> on GitHub</span></span><span id="stars" hidden></span>
+      </a>
     </nav>
   </header>
 
@@ -237,5 +246,15 @@ footer p + p { margin-top: .4rem; }
     <p>Not connected to OpenAI, Google or Microsoft. This page has no cookies or trackers.</p>
   </footer>
 </div>
+<script>
+// The live star count. Without it, the button is still a plain link.
+fetch("https://api.github.com/repos/anupampatil44/caret").then(reply => reply.ok ? reply.json() : {}).then(({ stargazers_count: count }) => {
+  if (!count) return;
+  const stars = document.getElementById("stars");
+  stars.textContent = count.toLocaleString("en");
+  stars.hidden = false;
+  stars.parentElement.setAttribute("aria-label", `Star Caret on GitHub, ${count} so far`);
+}).catch(() => {});
+</script>
 </body>
 </html>
