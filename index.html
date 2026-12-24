@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caret: a free, local AI assistant that controls your Windows PC</title>
+<meta name="description" content="Type what you want done and two small AI models on your own PC do the clicking. Free and open source for Windows 10 and 11, with no account, API key or subscription.">
+<link rel="canonical" href="https://caretlocal.github.io/">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Caret">
+<meta property="og:title" content="Caret: tell your Windows PC what to do">
+<meta property="og:description" content="Two small AI models on your own PC do the clicking. Free, open source, no API key.">
+<meta property="og:url" content="https://caretlocal.github.io/">
+<meta property="og:image" content="https://caretlocal.github.io/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Microsoft Paint with a snowman in a car that Caret drew">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Caret",
+  "description": "A computer-use assistant for Windows that runs on two small AI models on your own PC.",
+  "url": "https://caretlocal.github.io/",
+  "downloadUrl": "https://github.com/anupampatil44/caret/releases/latest",
+  "image": "https://caretlocal.github.io/share.png",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "license": "https://github.com/anupampatil44/caret/blob/main/LICENSE",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<style>
+:root {
+  --bg: #f3f5f5; --surface: #fff; --line: #d3dada; --text: #182022; --muted: #566163;
+  --accent: #0b6b63; --accent-hover: #095a53; --on-accent: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1f20; --surface: #232a2b; --line: #3a4446; --text: #edf1f1; --muted: #a5b0b2;
+    --accent: #5fd0c2; --accent-hover: #7adccf; --on-accent: #06211e;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1.0625rem/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+.wrap { width: min(100% - 2.5rem, 66rem); margin-inline: auto; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:hover { color: var(--accent-hover); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3 { font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.3rem, 6.5vw, 4.1rem); font-weight: 650; letter-spacing: -.025em; max-width: 15ch; }
+h2 { font-size: clamp(1.6rem, 3.6vw, 2.2rem); font-weight: 650; letter-spacing: -.015em; }
+h3 { font-size: 1.1rem; font-weight: 650; }
+p { margin: .8rem 0 0; max-width: 64ch; }
+code { font: .95em/1.5 "Cascadia Code", Consolas, monospace; }
+kbd { font: inherit; font-size: .9em; padding: .1em .45em; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); white-space: nowrap; }
+
+header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.2rem; }
+.brand { display: flex; align-items: center; gap: .6rem; font-weight: 650; font-size: 1.15rem; color: var(--text); text-decoration: none; }
+header nav { display: flex; gap: 1.4rem; }
+header nav a { white-space: nowrap; color: var(--muted); text-decoration: none; padding-block: .4rem; }
+header nav a:hover { color: var(--text); text-decoration: underline; }
+
+.hero { padding-block: clamp(2rem, 6vw, 4.5rem) 0; }
+h1::after { content: ""; display: inline-block; width: .07em; height: .85em; margin-left: .12em; vertical-align: -.08em; background: var(--accent); animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.lead { font-size: 1.2rem; color: var(--muted); max-width: 54ch; margin-top: 1.3rem; }
+.get { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.5rem; margin-top: 1.8rem; }
+.button { display: inline-block; padding: .8rem 1.4rem; border-radius: 8px; background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; }
+.button:hover { background: var(--accent-hover); color: var(--on-accent); }
+.small { font-size: .95rem; color: var(--muted); }
+figure { margin: clamp(2.2rem, 5vw, 3.5rem) 0 0; }
+figure img { width: 100%; border: 1px solid var(--line); border-radius: 10px; }
+figcaption { margin-top: .8rem; font-size: .95rem; color: var(--muted); max-width: 72ch; }
+
+section { padding-block: clamp(3rem, 8vw, 5.5rem) 0; }
+.says { list-style: none; margin: 1.8rem 0 0; padding: 0; border-top: 1px solid var(--line); }
+.says li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .2rem 2rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.says code { color: var(--accent); overflow-wrap: anywhere; }
+.says span { color: var(--muted); }
+.split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2rem 3.5rem; align-items: center; }
+.split img { border-radius: 10px; }
+dl { margin: 1.6rem 0 0; }
+dt { font-weight: 650; }
+dd { margin: .15rem 0 1.1rem; color: var(--muted); max-width: 60ch; }
+.scroll { overflow-x: auto; margin-top: 1.6rem; }
+table { border-collapse: collapse; width: 100%; min-width: 34rem; }
+th, td { text-align: left; vertical-align: top; padding: .8rem 1.2rem .8rem 0; border-bottom: 1px solid var(--line); }
+thead th { color: var(--muted); font-weight: 600; }
+tbody th { font-weight: 600; width: 24%; }
+ol { margin: 1.2rem 0 0; padding-left: 1.3rem; max-width: 64ch; }
+ol li { margin-top: .6rem; padding-left: .3rem; }
+details { border-bottom: 1px solid var(--line); }
+details:first-of-type { margin-top: 1.6rem; border-top: 1px solid var(--line); }
+summary { cursor: pointer; padding: .95rem 0; }
+summary h3 { display: inline; }
+details p { margin: 0 0 1.1rem; color: var(--muted); }
+footer { margin-top: clamp(3.5rem, 9vw, 6rem); border-top: 1px solid var(--line); padding-block: 1.6rem 2.5rem; color: var(--muted); font-size: .95rem; }
+footer p { max-width: none; margin: 0; }
+footer p + p { margin-top: .4rem; }
+
+@media (max-width: 46rem) {
+  .split, .says li { grid-template-columns: minmax(0, 1fr); }
+  header nav { gap: 1rem; }
+}
+@media (max-width: 26rem) {
+  header nav a[href="#how"] { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  h1::after { animation: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./"><img src="logo.svg" width="30" height="30" alt=""> Caret</a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/anupampatil44/caret">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>Tell your Windows PC what to do</h1>
+      <p class="lead">Caret is a free AI assistant that clicks, types and opens things for you. It runs on two small models on your own PC, so there's no account, API key or subscription.</p>
+      <div class="get">
+        <a class="button" href="https://github.com/anupampatil44/caret/releases/latest">Download for Windows</a>
+        <span class="small">Windows 10 or 11, 64-bit. Needs about 7 GB for the models.</span>
+      </div>
+      <figure>
+        <picture>
+          <source srcset="still.png" media="(prefers-reduced-motion: reduce)">
+          <img src="snowman.gif" width="1280" height="764" alt="Someone types “open paint, pick a colour like a carrot and draw a snowman in a car”. Paint opens, orange is selected, and a snowman in a car is drawn line by line.">
+        </picture>
+        <figcaption>“Open paint, pick a colour like a carrot and draw a snowman in a car.” It worked out that carrots are orange. This is a real 39-second run, sped up, with the pointer added afterwards. Most of its made-up drawings are worse than this.</figcaption>
+      </figure>
+    </div>
+
+    <section aria-labelledby="say">
+      <h2 id="say">Things you can say</h2>
+      <p>Press <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>Space</kbd> in any app and type.</p>
+      <ul class="says">
+        <li><code>open my resume</code><span>Finds the file, even if it's called Sam_s_Resume_2026.pdf</span></li>
+        <li><code>open Notepad, write buy milk and save it as shopping</code><span>Does several steps in a row</span></li>
+        <li><code>click the gear icon</code><span>Looks at the window when a button has no name</span></li>
+        <li><code>what does this error mean?</code><span>Answers from what's on your screen, without clicking</span></li>
+        <li><code>the wifi keeps dropping</code><span>Works out which setting you need</span></li>
+        <li><code>turn on dark mode</code><span>Changes Windows settings</span></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="how">
+      <h2 id="how">Two small models, one strict boss</h2>
+      <div class="split">
+        <div>
+          <dl>
+            <dt>A language model works out the steps</dt>
+            <dd>Gemma 4 E2B turns loose wording into a plan. It also looks at screenshots and answers questions.</dd>
+            <dt>A decision model picks what to click</dt>
+            <dd>OneJev 1.6 4B chooses from a list of buttons that are really there, so it can't invent one.</dd>
+            <dt>Ordinary Python makes every decision</dt>
+            <dd>It checks what the models say, does the clicking, and asks you before it deletes, sends, buys or installs anything, unless you turn that off.</dd>
+          </dl>
+          <p><a href="https://github.com/anupampatil44/caret/blob/main/docs/how-it-works.md">Follow one request from start to finish</a></p>
+        </div>
+        <img src="question.png" width="750" height="558" loading="lazy" alt="Caret asks “Did you mean DaVinci Resolve?” after someone types “open davinci”, with three suggestions and a box for typing another answer.">
+      </div>
+    </section>
+
+    <section aria-labelledby="local">
+      <h2 id="local">Local, compared with an API</h2>
+      <div class="scroll" tabindex="0" role="region" aria-labelledby="local">
+        <table>
+          <thead><tr><td></td><th scope="col">The usual API way</th><th scope="col">Caret</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Your screen</th><td>Sent to the cloud</td><td>Stays on your PC</td></tr>
+            <tr><th scope="row">Cost</th><td>A subscription, or a bill per use</td><td>Electricity</td></tr>
+            <tr><th scope="row">Without internet</th><td>Stops</td><td>Keeps working, apart from websites and web lookups</td></tr>
+            <tr><th scope="row">How clever it is</th><td>Much cleverer</td><td>Fine with short, clear tasks. Easily confused by the rest</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Caret does one thing online by itself: when nothing on your PC matches, it may search the web for a name it doesn't know, or for how to do something in an app. You can turn that off. <a href="https://github.com/anupampatil44/caret#what-leaves-your-pc">See everything that leaves your PC</a>.</p>
+    </section>
+
+    <section aria-labelledby="start">
+      <h2 id="start">Getting started</h2>
+      <ol>
+        <li><a href="https://github.com/anupampatil44/caret/releases/latest">Download the installer</a> and run it. It doesn't need administrator rights.</li>
+        <li>If Windows says it protected your PC, choose <strong>More info</strong>, then <strong>Run anyway</strong>. The installer isn't signed, because certificates cost money. <a href="https://github.com/anupampatil44/caret/blob/main/docs/faq.md#windows-says-windows-protected-your-pc">You can check your download first</a>.</li>
+        <li>Let it download its models. That's about 7 GB, once, so maybe get a coffee.</li>
+        <li>Press <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>Space</kbd> and say what you want.</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="faq">
+      <h2 id="faq">Fair questions</h2>
+      <details>
+        <summary><h3>Is it any good?</h3></summary>
+        <p>For short, clear tasks, usually. It finished 11 of 13 whole tasks in real apps in my own small tests, on one laptop. The models are small and it gets things wrong, so keep an eye on it for anything important. <a href="https://github.com/anupampatil44/caret/blob/main/docs/models-and-benchmarks.md">All the results, including the bad ones</a>.</p>
+      </details>
+      <details>
+        <summary><h3>Do I need a graphics card?</h3></summary>
+        <p>No, but it helps. Choosing a click takes about 1 second on my RTX 4060 laptop, and 6 to 7 seconds on its processor. Only NVIDIA cards have been tested.</p>
+      </details>
+      <details>
+        <summary><h3>Does it watch or record my screen?</h3></summary>
+        <p>No. During a task it may take a single screenshot of the window you're working in, and only in apps you've allowed. Screenshots are never saved or sent.</p>
+      </details>
+      <details>
+        <summary><h3>Does it work on Mac or Linux?</h3></summary>
+        <p>No, Windows only, because that's what I use. Try <a href="https://github.com/walidboulanouar/freefall">Freefall</a> instead.</p>
+      </details>
+      <details>
+        <summary><h3>Why does this exist?</h3></summary>
+        <p>I was bored. I saw OpenAI's Skydive, thought it was very cool, and didn't want an API bill for asking my PC to open Notepad. So I vibe-coded this to see how far small local models could get.</p>
+      </details>
+      <details>
+        <summary><h3>Will you keep working on it?</h3></summary>
+        <p>Probably not very actively. It's a proof of concept with an MIT license, so fork it and take it wherever you want. You don't need to ask.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <p>Made by someone who works full time and is usually too tired to play games. <a href="https://github.com/anupampatil44/caret">Code</a> · <a href="https://github.com/anupampatil44/caret/issues">Report a problem</a></p>
+    <p>Not connected to OpenAI, Google or Microsoft. This page has no cookies or trackers.</p>
+  </footer>
+</div>
+</body>
+</html>
