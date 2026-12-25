@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Caret: a free, local AI assistant that controls your Windows PC</title>
-<meta name="description" content="Type or speak what you want done and two small AI models on your own PC do the clicking. Free and open source for Windows 10 and 11, with no account, API key or subscription.">
+<title>Caret: a language model plans, and Jev picks the click</title>
+<meta name="description" content="Type or speak what you want done. A small language model plans the steps, and OneJev picks the click from buttons that are really there. Free and open source for Windows 10 and 11.">
 <link rel="canonical" href="https://caretlocal.github.io/">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Caret">
 <meta property="og:title" content="Caret: tell your Windows PC what to do">
-<meta property="og:description" content="Two small AI models on your own PC do the clicking. Free, open source, no API key.">
+<meta property="og:description" content="A language model plans. OneJev picks the click. Free, open source, runs on your PC.">
 <meta property="og:url" content="https://caretlocal.github.io/">
 <meta property="og:image" content="https://caretlocal.github.io/share.png">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Caret",
-  "description": "A computer-use assistant for Windows that runs on two small AI models on your own PC.",
+  "description": "A computer-use assistant for Windows. A language model plans the steps, and OneJev picks the click.",
   "url": "https://caretlocal.github.io/",
   "downloadUrl": "https://github.com/anupampatil44/caret/releases/latest",
   "image": "https://caretlocal.github.io/share.png",
@@ -139,7 +139,7 @@ footer p + p { margin-top: .4rem; }
   <main>
     <div class="hero">
       <h1>Tell your Windows PC what to do</h1>
-      <p class="lead">Caret is a free AI assistant that clicks, types and opens things for you. Type or speak what you want. It runs on two small models on your own PC, so there's no account, API key or subscription.</p>
+      <p class="lead">Caret is a free AI assistant that clicks, types and opens things for you. Type or speak what you want. A small language model plans the steps, and OneJev picks the click. Both run on your PC.</p>
       <div class="get">
         <a class="button" href="https://github.com/anupampatil44/caret/releases/latest">Download for Windows</a>
         <span class="small">Windows 10 or 11, 64-bit. Needs about 7 GB for the models.</span>
@@ -175,8 +175,8 @@ footer p + p { margin-top: .4rem; }
           <dl>
             <dt>A language model works out the steps</dt>
             <dd>Gemma 4 E2B turns loose wording into a plan. It also looks at screenshots and answers questions.</dd>
-            <dt>A decision model picks what to click</dt>
-            <dd>OneJev 1.6 4B chooses from a list of buttons that are really there, so it can't invent one.</dd>
+            <dt>Jev picks what to click</dt>
+            <dd>OneJev 1.6 4B, a local Jev model, chooses from a list of buttons that are really there, so it can't invent one.</dd>
             <dt>A speech model hears the request</dt>
             <dd>If you use the mic, Parakeet turns speech into words on this PC. The recording is thrown away as soon as that's done.</dd>
             <dt>Ordinary Python makes every decision</dt>
@@ -189,15 +189,17 @@ footer p + p { margin-top: .4rem; }
     </section>
 
     <section aria-labelledby="local">
-      <h2 id="local">Local, compared with an API</h2>
+      <h2 id="local">A planner that watches, or Jev that picks</h2>
+      <p>Most computer-use agents give one planner the screen and ask it to write the next click. Freefall can do that with a cloud model or a local one. Caret uses OneJev to pick from buttons that are really there.</p>
       <div class="scroll" tabindex="0" role="region" aria-labelledby="local">
         <table>
-          <thead><tr><td></td><th scope="col">The usual API way</th><th scope="col">Caret</th></tr></thead>
+          <thead><tr><td></td><th scope="col">A planner watching the screen</th><th scope="col">Caret</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Your screen</th><td>Sent to the cloud</td><td>Stays on your PC</td></tr>
-            <tr><th scope="row">Cost</th><td>A subscription, or a bill per use</td><td>Electricity</td></tr>
-            <tr><th scope="row">Without internet</th><td>Stops</td><td>Keeps working, apart from websites and web lookups</td></tr>
-            <tr><th scope="row">How clever it is</th><td>Much cleverer</td><td>Fine with short, clear tasks. Easily confused by the rest</td></tr>
+            <tr><th scope="row">How it picks a click</th><td>The planner writes a click</td><td>OneJev picks from a list, so it can't invent a button</td></tr>
+            <tr><th scope="row">Your screen</th><td>Streamed to the model you pick, which can be local</td><td>Stays on your PC</td></tr>
+            <tr><th scope="row">Local</th><td>Possible, if you run a vision model yourself</td><td>The models come with Caret</td></tr>
+            <tr><th scope="row">Cost</th><td>Your model usage, or electricity with a local model</td><td>Electricity</td></tr>
+            <tr><th scope="row">How clever it is</th><td>As clever as the model you pick</td><td>Fine with short, clear tasks. Easily confused by the rest</td></tr>
           </tbody>
         </table>
       </div>
@@ -238,11 +240,15 @@ footer p + p { margin-top: .4rem; }
       </details>
       <details>
         <summary><h3>Does it work on Mac or Linux?</h3></summary>
-        <p>No, Windows only, because that's what I use. Try <a href="https://github.com/walidboulanouar/freefall">Freefall</a> instead.</p>
+        <p>No, Windows only, because that's what I use. Try <a href="https://github.com/walidboulanouar/freefall">Freefall</a> instead. Its full app is on Mac. Windows and Linux there are a preview.</p>
+      </details>
+      <details>
+        <summary><h3>How is this different from Freefall?</h3></summary>
+        <p>Freefall gives one planner the screen and asks it to write the next click. That planner can be local. A decision model, which can be Jev, answers short questions such as whether a step is done. Caret uses OneJev to pick the click itself, from a list of buttons that are really there.</p>
       </details>
       <details>
         <summary><h3>Why does this exist?</h3></summary>
-        <p>I was bored. I saw OpenAI's Skydive, thought it was very cool, and didn't want an API bill for asking my PC to open Notepad. So I vibe-coded this to see how far small local models could get.</p>
+        <p>I was bored. I saw OpenAI's Skydive, then Freefall, and thought both were very cool. I wanted to try a different split: a small language model plans, and a Jev model picks the click. So I vibe-coded this.</p>
       </details>
       <details>
         <summary><h3>Will you keep working on it?</h3></summary>
