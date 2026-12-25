@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Caret: a free, local AI assistant that controls your Windows PC</title>
-<meta name="description" content="Type what you want done and two small AI models on your own PC do the clicking. Free and open source for Windows 10 and 11, with no account, API key or subscription.">
+<meta name="description" content="Type or speak what you want done and two small AI models on your own PC do the clicking. Free and open source for Windows 10 and 11, with no account, API key or subscription.">
 <link rel="canonical" href="https://caretlocal.github.io/">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <meta name="color-scheme" content="light dark">
@@ -139,7 +139,7 @@ footer p + p { margin-top: .4rem; }
   <main>
     <div class="hero">
       <h1>Tell your Windows PC what to do</h1>
-      <p class="lead">Caret is a free AI assistant that clicks, types and opens things for you. It runs on two small models on your own PC, so there's no account, API key or subscription.</p>
+      <p class="lead">Caret is a free AI assistant that clicks, types and opens things for you. Type or speak what you want. It runs on two small models on your own PC, so there's no account, API key or subscription.</p>
       <div class="get">
         <a class="button" href="https://github.com/anupampatil44/caret/releases/latest">Download for Windows</a>
         <span class="small">Windows 10 or 11, 64-bit. Needs about 7 GB for the models.</span>
@@ -156,19 +156,20 @@ footer p + p { margin-top: .4rem; }
 
     <section aria-labelledby="say">
       <h2 id="say">Things you can say</h2>
-      <p>Press <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>Space</kbd> in any app and type.</p>
+      <p>Press <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>Space</kbd> in any app, then type or speak. After a task, the card on the side stays, so you can ask for the next step there.</p>
       <ul class="says">
         <li><code>search youtube for lofi beats</code><span>Opens the results in your browser</span></li>
         <li><code>open my downloads</code><span>Opens the folder</span></li>
         <li><code>create a folder called Taxes in Documents</code><span>Makes it, with an Undo button in case you didn't mean it</span></li>
         <li><code>turn on dark mode</code><span>Switches Windows over, no digging through Settings</span></li>
-        <li><code>make it louder</code><span>Turns the volume up</span></li>
+        <li><code>scroll down</code><span>Moves the page, even if Page Down does nothing</span></li>
+        <li><code>what am I looking at?</code><span>Answers from the window in front, without clicking</span></li>
         <li><code>open Calculator</code><span>Works for the other apps in your Start menu too</span></li>
       </ul>
     </section>
 
     <section aria-labelledby="how">
-      <h2 id="how">Two small models, one strict boss</h2>
+      <h2 id="how">Small models, one strict boss</h2>
       <div class="split">
         <div>
           <dl>
@@ -176,6 +177,8 @@ footer p + p { margin-top: .4rem; }
             <dd>Gemma 4 E2B turns loose wording into a plan. It also looks at screenshots and answers questions.</dd>
             <dt>A decision model picks what to click</dt>
             <dd>OneJev 1.6 4B chooses from a list of buttons that are really there, so it can't invent one.</dd>
+            <dt>A speech model hears the request</dt>
+            <dd>If you use the mic, Parakeet turns speech into words on this PC. The recording is thrown away as soon as that's done.</dd>
             <dt>Ordinary Python makes every decision</dt>
             <dd>It checks what the models say, does the clicking, and asks you before it deletes, sends, buys or installs anything, unless you turn that off.</dd>
           </dl>
@@ -206,8 +209,8 @@ footer p + p { margin-top: .4rem; }
       <ol>
         <li><a href="https://github.com/anupampatil44/caret/releases/latest">Download the installer</a> and run it. It doesn't need administrator rights.</li>
         <li>If Windows says it protected your PC, choose <strong>More info</strong>, then <strong>Run anyway</strong>. The installer isn't signed, because certificates cost money. <a href="https://github.com/anupampatil44/caret/blob/main/docs/faq.md#windows-says-windows-protected-your-pc">You can check your download first</a>.</li>
-        <li>Let it download its models. That's about 7 GB, once, so maybe get a coffee.</li>
-        <li>Press <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>Space</kbd> and say what you want.</li>
+        <li>Let it download its models. That's about 7 GB, once, so maybe get a coffee. The first time you use the mic, it also downloads a speech model of about 460 MB.</li>
+        <li>Press <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>Space</kbd> and type or speak what you want. <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>Backspace</kbd> stops it and puts Caret away.</li>
       </ol>
     </section>
 
@@ -222,8 +225,16 @@ footer p + p { margin-top: .4rem; }
         <p>No, but it helps. Choosing a click takes about 1 second on my RTX 4060 laptop, and 6 to 7 seconds on its processor. Only NVIDIA cards have been tested.</p>
       </details>
       <details>
+        <summary><h3>Can I speak a request?</h3></summary>
+        <p>Yes. Turn on <strong>Voice input</strong> in Settings. The words appear in the bar as you talk, and a short pause runs them. The first use downloads a speech model. You can change that model on the Models page.</p>
+      </details>
+      <details>
         <summary><h3>Does it watch or record my screen?</h3></summary>
-        <p>No. During a task it may take a single screenshot of the window you're working in, and only in apps you've allowed. Screenshots are never saved or sent.</p>
+        <p>No. During a task it may take a single screenshot of the window you're working in, and only in apps you've allowed. Screenshots are never saved or sent. A mic recording stays in memory only until Caret has the words.</p>
+      </details>
+      <details>
+        <summary><h3>Can I ask for the next step?</h3></summary>
+        <p>Yes. After a task, the card on the side stays. Ask there, by typing or speaking. Clear forgets that sitting.</p>
       </details>
       <details>
         <summary><h3>Does it work on Mac or Linux?</h3></summary>
